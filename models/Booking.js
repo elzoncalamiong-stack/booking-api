@@ -38,7 +38,7 @@ const bookingSchema = new mongoose.Schema({
     trim: true
   }
 }, {
-  timestamps: true // Adds createdAt and updatedAt automatically
+  timestamps: true 
 });
 
 module.exports = mongoose.model('Booking', bookingSchema);

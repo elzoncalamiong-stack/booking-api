@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Booking = require('../models/Booking');
 
-// GET all bookings
+
 router.get('/', async (req, res) => {
   try {
     const bookings = await Booking.find().sort({ createdAt: -1 });
@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET single booking
+
 router.get('/:id', async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
@@ -25,7 +25,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST create new booking
+
 router.post('/', async (req, res) => {
   const booking = new Booking({
     customerName: req.body.customerName,
@@ -46,7 +46,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT update booking
+
 router.put('/:id', async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
@@ -65,7 +65,7 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE booking
+
 router.delete('/:id', async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id);
